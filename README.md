@@ -5,6 +5,7 @@ A small document-question-answering project exploring retrieval-augmented genera
 ## Repository contents
 
 - `cppQ&A.ipynb` — notebook experiments for loading and querying the included C++ material.
+- `cppApp.py` — a Streamlit RAG app that retrieves relevant passages from `CppData.txt` and answers with Ollama.
 - `CppData.txt` — sample text corpus used by the notebook.
 - `Attentions is all you need.pdf` — sample PDF document.
 - `app.py` — a simple Streamlit chat interface using LangChain and Ollama (`gemma2:2b`). This app is a standalone chatbot; it does not currently connect to the document-retrieval pipeline.
@@ -59,6 +60,17 @@ streamlit run app.py
 ```
 
 Streamlit will print a local URL where you can open the chat interface.
+
+## Run the C++ RAG app
+
+The app builds a FAISS index from `CppData.txt` using Hugging Face embeddings. Start Ollama and download the configured model:
+
+```bash
+ollama pull gemma2:2b
+streamlit run cppApp.py
+```
+
+The PDF is not currently connected to this app; it retrieves passages from the C++ text corpus.
 
 ## Explore the RAG notebook
 
